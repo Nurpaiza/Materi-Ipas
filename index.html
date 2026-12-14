@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Norma & Adat Bugis • IPS Kelas 4 SD</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (ceria ramah anak) & Plus Jakarta Sans (bacaan jelas) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fredoka"', 'cursive', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            bugis: {
+              maroon: '#6E131B',
+              dark: '#43090E',
+              gold: '#E5A93B',
+              amber: '#F59E0B',
+              cream: '#FDF6E9',
+              sand: '#F5E7CE',
+              leaf: '#1B6B4A',
+              sky: '#1E6091'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Pola Geometris Tradisional Bugis (Wajik / Belah Ketupat) */
+    .bugis-pattern-border {
+      background-color: #43090E;
+      background-image:
+        linear-gradient(135deg, #E5A93B 25%, transparent 25%),
+        linear-gradient(225deg, #E5A93B 25%, transparent 25%),
+        linear-gradient(45deg, #E5A93B 25%, transparent 25%),
+        linear-gradient(315deg, #E5A93B 25%, #6E131B 25%);
+      background-position: 14px 0, 14px 0, 0 0, 0 0;
+      background-size: 28px 28px;
+      background-repeat: repeat;
+    }
+
+    .bugis-bg-subtle {
+      background-color: #FDF6E9;
+      background-image: radial-gradient(#E5A93B 0.85px, transparent 0.85px), radial-gradient(#6E131B 0.65px, #FDF6E9 0.65px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+
+    /* Efek Tombol 3D Ramah Anak */
+    .btn-3d {
+      transition: all 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.24);
+    }
+    .btn-3d:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 rgba(0, 0, 0, 0.24);
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.24);
+    }
+
+    /* Animasi mengambang & berdenyut */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.88); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-7px); }
+      40%, 80% { transform: translateX(7px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    /* Transisi posisi tali tambang */
+    .rope-transition {
+      transition: left 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Scrollbar halus */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F5E7CE;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #9E2A35;
+      border-radius: 999px;
+    }
+
+    /* Konfeti */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 16px;
+      top: -20px;
+      z-index: 9999;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      to {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0.9;
+      }
+    }
+  </style>
+</head>
+<body class="bugis-bg-subtle text-slate-800 min-h-screen flex flex-col selection:bg-amber-300 selection:text-bugis-dark">
+
+  <!-- Bingkai Atas Motif Geometris Bugis -->
+  <div class="bugis-pattern-border h-4 w-full shrink-0 shadow-sm"></div>
+
+  <!-- Navbar / Header Utama -->
+  <header class="bg-bugis-maroon text-white shadow-lg border-b-4 border-bugis-gold sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+      <!-- Logo & Judul -->
+      <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-bugis-cream border-2 border-bugis-gold flex items-center justify-center shadow-inner group-hover:scale-105 transition-transform shrink-0">
+          <!-- Ikon Mini Rumah Panggung Bugis (Bola Ugi) -->
+          <svg viewBox="0 0 64 64" class="w-8 h-8">
+            <polygon points="32,6 8,24 56,24" fill="#6E131B" stroke="#E5A93B" stroke-width="2.5"/>
+            <polygon points="32,11 16,23 48,23" fill="#9B1C26"/>
+            <rect x="15" y="24" width="34" height="18" rx="2" fill="#D99B52" stroke="#43090E" stroke-width="2"/>
+            <rect x="27" y="28" width="10" height="14" rx="1" fill="#43090E"/>
+            <rect x="19" y="28" width="5" height="6" fill="#FDF6E9"/>
+            <rect x="40" y="28" width="5" height="6" fill="#FDF6E9"/>
+            <rect x="17" y="42" width="4" height="16" fill="#5C3A21"/>
+            <rect x="30" y="42" width="4" height="16" fill="#5C3A21"/>
+            <rect x="43" y="42" width="4" height="16" fill="#5C3A21"/>
+          </svg>
+        </div>
+        <div>
+          <span class="block text-[10px] sm:text-xs font-bold tracking-wider uppercase text-amber-300">IPS Kelas 4 SD • Budaya Bugis Bone</span>
+          <h1 class="font-display text-base sm:text-xl font-bold leading-tight text-white">Petualangan Norma & Adat</h1>
+        </div>
+      </button>
+
+      <!-- Tombol Aksi Header -->
+      <div class="flex items-center gap-2">
+        <button id="btn-home-nav" onclick="navigateTo('home')" class="hidden sm:inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-bold px-3 py-2 rounded-xl border border-white/20 transition">
+          <span>🏠</span> Beranda
+        </button>
+        <button onclick="copyShareLink()" title="Salin Tautan Media Belajar" class="inline-flex items-center gap-1.5 bg-bugis-gold hover:bg-amber-400 text-bugis-dark text-xs sm:text-sm font-extrabold px-3 py-2 rounded-xl shadow transition">
+          <span>🔗</span> <span class="hidden md:inline">Salin Link</span>
+        </button>
+        <button id="btn-sound" onclick="toggleSound()" title="Suara Efek Game" class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 flex items-center justify-center text-lg transition" aria-label="Suara">
+          🔊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notifikasi (Pengganti alert) -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4">
+    <div id="toast-msg" class="bg-slate-900 text-white font-bold text-sm px-5 py-3 rounded-2xl shadow-2xl border-2 border-bugis-gold flex items-center gap-2">
+      <span>✨</span> <span>Notifikasi</span>
+    </div>
+  </div>
+
+  <!-- KONTEN UTAMA APLIKASI -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- =========================================================
+         1. HALAMAN BERANDA / MENU UTAMA
+    ========================================================== -->
+    <section id="view-home" class="space-y-8 animate-pop">
+      <!-- Hero Banner Budaya Bugis -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-bugis-maroon via-[#841822] to-bugis-dark text-white p-6 sm:p-10 shadow-2xl border-4 border-bugis-gold">
+        <!-- Dekorasi Cahaya -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-amber-400/20 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-emerald-400/15 rounded-full blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Teks Sambutan -->
+          <div class="lg:col-span-7 space-y-4 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 bg-amber-400/20 border border-amber-300/40 text-amber-200 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold">
+              <span>✨</span> Modul Ajar IPS Bab 4 • Kabupaten Bone, Sulawesi Selatan
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white">
+              Menjelajahi <span class="text-bugis-gold">Norma</span> dalam Adat Istiadat Daerahku!
+            </h2>
+            <p class="text-amber-50/90 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              Halo Adik-Adik Kelas 4 SD! Mari belajar tentang macam-macam norma serta budaya luhur masyarakat Bugis seperti <strong>Mappatabe'</strong>, <strong>Sipakatau</strong>, <strong>Sipakalebbi</strong>, <strong>Sipakainge</strong>, dan <strong>Tudang Sipulung</strong> sambil bermain game seru!
+            </p>
+
+            <!-- Tombol Cepat di Hero -->
+            <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+              <button onclick="navigateTo('materi')" class="btn-3d bg-emerald-600 hover:bg-emerald-500 text-white font-display font-bold text-base sm:text-lg px-5 py-3 rounded-2xl border-2 border-emerald-300 flex items-center gap-2">
+                <span>📚</span> Baca Materi Pintar
+              </button>
+              <button onclick="navigateTo('solo-setup')" class="btn-3d bg-bugis-gold hover:bg-amber-400 text-bugis-dark font-display font-bold text-base sm:text-lg px-5 py-3 rounded-2xl border-2 border-yellow-200 flex items-center gap-2">
+                <span>🎮</span> Main Sendiri (Solo)
+              </button>
+              <button onclick="navigateTo('battle-setup')" class="btn-3d bg-sky-600 hover:bg-sky-500 text-white font-display font-bold text-base sm:text-lg px-5 py-3 rounded-2xl border-2 border-sky-300 flex items-center gap-2">
+                <span>⚔️</span> Battle Tarik Tambang (2 Tim)
+              </button>
+            </div>
+          </div>
+
+          <!-- Ilustrasi SVG Rumah Panggung Bugis & Anak Adat Bugis -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="w-full max-w-sm bg-bugis-cream/95 rounded-3xl p-4 border-4 border-bugis-gold shadow-xl animate-float">
+              <svg viewBox="0 0 360 250" class="w-full h-auto rounded-2xl">
+                <!-- Langit & Matahari Hangat -->
+                <defs>
+                  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FDE68A"/>
+                    <stop offset="100%" stop-color="#FEF3C7"/>
+                  </linearGradient>
+                </defs>
+                <rect width="360" height="250" fill="url(#skyGrad)"/>
+                <circle cx="290" cy="52" r="28" fill="#F59E0B" opacity="0.85"/>
+                <!-- Awan -->
+                <path d="M55,55 Q65,40 80,50 Q95,38 110,52 Q122,54 118,65 L50,65 Q44,58 55,55 Z" fill="#FFFFFF" opacity="0.9"/>
+                <!-- Bukit Hijau -->
+                <path d="M0,180 Q90,145 180,175 Q270,140 360,175 L360,250 L0,250 Z" fill="#2D8A63"/>
+                <path d="M0,195 Q130,170 240,195 Q310,180 360,195 L360,250 L0,250 Z" fill="#1B6B4A"/>
+
+                <!-- Rumah Panggung Bugis (Bola Ugi) -->
+                <!-- Tiang Penyangga -->
+                <rect x="115" y="135" width="8" height="65" fill="#5C3A21"/>
+                <rect x="148" y="135" width="8" height="65" fill="#5C3A21"/>
+                <rect x="204" y="135" width="8" height="65" fill="#5C3A21"/>
+                <rect x="237" y="135" width="8" height="65" fill="#5C3A21"/>
+                <!-- Badan Rumah -->
+                <rect x="108" y="88" width="144" height="50" rx="3" fill="#D99B52" stroke="#5C3A21" stroke-width="2.5"/>
+                <!-- Jendela -->
+                <rect x="122" y="100" width="22" height="22" rx="2" fill="#43090E"/>
+                <line x1="133" y1="100" x2="133" y2="122" stroke="#E5A93B" stroke-width="2"/>
+                <rect x="216" y="100" width="22" height="22" rx="2" fill="#43090E"/>
+                <line x1="227" y1="100" x2="227" y2="122" stroke="#E5A93B" stroke-width="2"/>
+                <!-- Tangga Depan -->
+                <line x1="168" y1="138" x2="162" y2="200" stroke="#43090E" stroke-width="3.5"/>
+                <line x1="192" y1="138" x2="198" y2="200" stroke="#43090E" stroke-width="3.5"/>
+                <line x1="167" y1="152" x2="193" y2="152" stroke="#43090E" stroke-width="3"/>
+                <line x1="165" y1="168" x2="195" y2="168" stroke="#43090E" stroke-width="3"/>
+                <line x1="163" y1="184" x2="197" y2="184" stroke="#43090E" stroke-width="3"/>
+                <!-- Atap Timpa Laja (3 Tingkat Bangsawan Bugis) -->
+                <polygon points="180,26 95,88 265,88" fill="#6E131B" stroke="#E5A93B" stroke-width="2.5"/>
+                <line x1="130" y1="62" x2="230" y2="62" stroke="#E5A93B" stroke-width="2.5"/>
+                <line x1="150" y1="47" x2="210" y2="47" stroke="#E5A93B" stroke-width="2.5"/>
+
+                <!-- Karakter Anak Perempuan Baju Bodo (Kiri) -->
+                <g transform="translate(56, 152)">
+                  <!-- Sarung Sutera -->
+                  <rect x="6" y="34" width="24" height="32" rx="4" fill="#6E131B"/>
+                  <line x1="6" y1="44" x2="30" y2="44" stroke="#E5A93B" stroke-width="2"/>
+                  <line x1="6" y1="54" x2="30" y2="54" stroke="#E5A93B" stroke-width="2"/>
+                  <!-- Baju Bodo Pink/Merah Muda -->
+                  <path d="M2,18 L34,18 L36,38 L0,38 Z" fill="#EC4899" rx="4"/>
+                  <!-- Kepala & Sanggul -->
+                  <circle cx="18" cy="4" r="6" fill="#1E293B"/>
+                  <circle cx="18" cy="11" r="9" fill="#FDBA74"/>
+                  <circle cx="15" cy="10" r="1.3" fill="#1E293B"/>
+                  <circle cx="21" cy="10" r="1.3" fill="#1E293B"/>
+                  <path d="M15,14 Q18,17 21,14" stroke="#991B1B" stroke-width="1.5" fill="none"/>
+                </g>
+
+                <!-- Karakter Anak Laki-Laki Jas Tutup & Songkok Recca (Kanan) -->
+                <g transform="translate(268, 150)">
+                  <!-- Sarung Lipa Sabbe -->
+                  <rect x="6" y="36" width="24" height="32" rx="4" fill="#B45309"/>
+                  <line x1="14" y1="36" x2="14" y2="68" stroke="#FDE047" stroke-width="1.5"/>
+                  <line x1="22" y1="36" x2="22" y2="68" stroke="#FDE047" stroke-width="1.5"/>
+                  <!-- Jas Tutup Hitam -->
+                  <rect x="4" y="19" width="28" height="22" rx="4" fill="#1E293B"/>
+                  <line x1="18" y1="20" x2="18" y2="40" stroke="#E5A93B" stroke-width="1.5"/>
+                  <!-- Kepala & Songkok Recca (Emas Hitam) -->
+                  <circle cx="18" cy="11" r="9" fill="#FDBA74"/>
+                  <rect x="9" y="1" width="18" height="6" rx="2" fill="#D97706"/>
+                  <rect x="9" y="5" width="18" height="2.5" fill="#1E293B"/>
+                  <circle cx="15" cy="10" r="1.3" fill="#1E293B"/>
+                  <circle cx="21" cy="10" r="1.3" fill="#1E293B"/>
+                  <path d="M15,14 Q18,17 21,14" stroke="#991B1B" stroke-width="1.5" fill="none"/>
+                </g>
+
+                <!-- Label Bawah Ilustrasi -->
+                <rect x="75" y="222" width="210" height="22" rx="11" fill="#43090E"/>
+                <text x="180" y="236" text-anchor="middle" fill="#FDE68A" font-size="11" font-weight="bold" font-family="sans-serif">
+                  Tabe' • Sipakatau • Sipakalebbi • Sipakainge
+                </text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Kartu Pilihan Aktivitas Utama -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Kartu 1: Materi Pintar -->
+        <div onclick="navigateTo('materi')" class="cursor-pointer group bg-white rounded-3xl p-6 border-4 border-emerald-600/20 hover:border-emerald-600 shadow-lg hover:shadow-xl transition-all flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">
+              📖
+            </div>
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">Langkah 1 • Belajar</span>
+            <h3 class="font-display text-2xl font-bold text-slate-800">Kartu Materi Pintar</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Pelajari pengertian norma, 5 jenis norma (agama, kesusilaan, kesopanan, hukum, adat), serta 7 nilai luhur adat Bugis Bone dengan kartu interaktif!
+            </p>
+          </div>
+          <div class="pt-5">
+            <span class="inline-flex items-center gap-1.5 text-emerald-700 font-extrabold text-sm group-hover:translate-x-1 transition-transform">
+              Buka Materi Belajar <span>➔</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Kartu 2: Petualangan Solo -->
+        <div onclick="navigateTo('solo-setup')" class="cursor-pointer group bg-white rounded-3xl p-6 border-4 border-amber-500/30 hover:border-amber-500 shadow-lg hover:shadow-xl transition-all flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">
+              🏆
+            </div>
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg">Langkah 2 • Individu</span>
+            <h3 class="font-display text-2xl font-bold text-slate-800">Petualangan Mandiri</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Selesaikan 3 level misi seru! Kumpulkan bintang, jaga nyawa hati, dan raih <strong>Sertifikat & Predikat Nilai (A, B, C, D)</strong> sesuai rubrik modul.
+            </p>
+          </div>
+          <div class="pt-5">
+            <span class="inline-flex items-center gap-1.5 text-amber-700 font-extrabold text-sm group-hover:translate-x-1 transition-transform">
+              Mulai Petualangan <span>➔</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Kartu 3: Battle 2 Pemain / 2 Tim -->
+        <div onclick="navigateTo('battle-setup')" class="cursor-pointer group bg-white rounded-3xl p-6 border-4 border-sky-600/25 hover:border-sky-600 shadow-lg hover:shadow-xl transition-all flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">
+              ⚔️
+            </div>
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-sky-800 bg-sky-100 px-2.5 py-1 rounded-lg">Langkah 3 • Kelompok / Duel</span>
+            <h3 class="font-display text-2xl font-bold text-slate-800">Battle Tarik Tambang</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Duel seru <strong>2 Pemain atau 2 Tim</strong> di 1 layar! Jawab cepat dan tepat untuk menarik tambang ke wilayah timmu hingga menang!
+            </p>
+          </div>
+          <div class="pt-5">
+            <span class="inline-flex items-center gap-1.5 text-sky-700 font-extrabold text-sm group-hover:translate-x-1 transition-transform">
+              Masuk Arena Battle <span>➔</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info Identitas Modul Ajar -->
+      <div class="bg-white/80 backdrop-blur rounded-2xl p-4 sm:p-5 border-2 border-bugis-gold/50 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-600">
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">🏫</span>
+          <div>
+            <p class="font-bold text-slate-800">Media Pembelajaran Digital IPS / IPAS Kelas 4 SD</p>
+            <p>Materi: <em>Norma dalam Adat Istiadat Daerahku (Budaya Bugis • Kabupaten Bone)</em></p>
+          </div>
+        </div>
+        <div class="text-center sm:text-right">
+          <span class="inline-block bg-bugis-sand text-bugis-maroon font-bold px-3 py-1 rounded-full">
+            Kurikulum Merdeka • Fase B
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. HALAMAN MATERI PINTAR (KARTU INTERAKTIF)
+    ========================================================== -->
+    <section id="view-materi" class="hidden space-y-6 animate-pop">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-3xl border-2 border-bugis-gold shadow-md">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Bahan Ajar Interaktif</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-bugis-maroon">Kartu Pintar Norma & Adat Bugis</h2>
+          <p class="text-sm text-slate-600">Klik tab di bawah ini untuk mempelajari materi sebelum bermain game!</p>
+        </div>
+        <button onclick="navigateTo('home')" class="self-start sm:self-center bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-sm transition">
+          ← Kembali ke Beranda
+        </button>
+      </div>
+
+      <!-- Tab Navigasi Materi -->
+      <div class="flex flex-wrap gap-2">
+        <button onclick="switchMateriTab('tab-pengertian')" id="btn-tab-pengertian" class="materi-tab-btn bg-bugis-maroon text-white font-bold px-4 py-2.5 rounded-2xl text-sm shadow transition">
+          1. Pengertian Norma & Adat
+        </button>
+        <button onclick="switchMateriTab('tab-jenis')" id="btn-tab-jenis" class="materi-tab-btn bg-white text-slate-700 hover:bg-amber-50 font-bold px-4 py-2.5 rounded-2xl text-sm border border-slate-200 transition">
+          2. Lima (5) Jenis Norma
+        </button>
+        <button onclick="switchMateriTab('tab-bugis')" id="btn-tab-bugis" class="materi-tab-btn bg-white text-slate-700 hover:bg-amber-50 font-bold px-4 py-2.5 rounded-2xl text-sm border border-slate-200 transition">
+          3. Nilai & Adat Bugis Bone
+        </button>
+        <button onclick="switchMateriTab('tab-lestari')" id="btn-tab-lestari" class="materi-tab-btn bg-white text-slate-700 hover:bg-amber-50 font-bold px-4 py-2.5 rounded-2xl text-sm border border-slate-200 transition">
+          4. Manfaat & Pelestarian
+        </button>
+      </div>
+
+      <!-- Konten Tab 1: Pengertian -->
+      <div id="tab-pengertian" class="materi-tab-content grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-3xl p-6 border-4 border-amber-400 shadow-lg space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-12 h-12 rounded-2xl bg-amber-100 text-2xl flex items-center justify-center">⚖️</span>
+            <h3 class="font-display text-2xl font-bold text-bugis-maroon">Apa itu Norma?</h3>
+          </div>
+          <p class="text-slate-700 leading-relaxed text-base">
+            <strong>Norma</strong> adalah <span class="bg-amber-100 px-1.5 py-0.5 rounded font-bold text-amber-900">aturan yang menjadi pedoman bersikap dan berperilaku</span> dalam kehidupan bermasyarakat.
+          </p>
+          <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 text-sm text-amber-900">
+            <strong>Tujuan Norma:</strong> Membuat kehidupan masyarakat menjadi <strong>tertib, aman, damai, dan rukun</strong>.
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border-4 border-bugis-maroon shadow-lg space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-12 h-12 rounded-2xl bg-rose-100 text-2xl flex items-center justify-center">🏛️</span>
+            <h3 class="font-display text-2xl font-bold text-bugis-maroon">Apa itu Adat Istiadat?</h3>
+          </div>
+          <p class="text-slate-700 leading-relaxed text-base">
+            <strong>Adat istiadat</strong> adalah <span class="bg-rose-100 px-1.5 py-0.5 rounded font-bold text-rose-900">kebiasaan yang dilakukan secara turun-temurun</span> oleh masyarakat di suatu daerah.
+          </p>
+          <div class="bg-rose-50 p-4 rounded-2xl border border-rose-200 text-sm text-rose-900">
+            <strong>Keterkaitan:</strong> Di dalam adat istiadat terdapat norma dan nilai luhur yang harus ditaati oleh warga daerah tersebut.
+          </div>
+        </div>
+      </div>
+
+      <!-- Konten Tab 2: 5 Jenis Norma -->
+      <div id="tab-jenis" class="materi-tab-content hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Kartu Norma -->
+        <div class="bg-white rounded-3xl p-5 border-2 border-emerald-500 shadow-md space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-3xl">🤲</span>
+            <span class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">1. Norma Agama</span>
+          </div>
+          <h4 class="font-display text-xl font-bold text-slate-800">Norma Agama</h4>
+          <p class="text-sm text-slate-600">Aturan hidup yang bersumber dari wahyu Tuhan Yang Maha Esa.</p>
+          <div class="bg-emerald-50 p-3 rounded-xl text-xs text-emerald-900 font-semibold">
+            Contoh: Berdoa sebelum belajar, melaksanakan ibadah tepat waktu.
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 border-2 border-pink-500 shadow-md space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-3xl">💖</span>
+            <span class="text-xs font-extrabold bg-pink-100 text-pink-800 px-2.5 py-1 rounded-full">2. Norma Kesusilaan</span>
+          </div>
+          <h4 class="font-display text-xl font-bold text-slate-800">Norma Kesusilaan</h4>
+          <p class="text-sm text-slate-600">Aturan yang bersumber dari hati nurani manusia tentang baik dan buruk.</p>
+          <div class="bg-pink-50 p-3 rounded-xl text-xs text-pink-900 font-semibold">
+            Contoh: Berkata jujur, tidak menyakiti atau mengejek teman.
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 border-2 border-amber-500 shadow-md space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-3xl">🙇</span>
+            <span class="text-xs font-extrabold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">3. Norma Kesopanan</span>
+          </div>
+          <h4 class="font-display text-xl font-bold text-slate-800">Norma Kesopanan</h4>
+          <p class="text-sm text-slate-600">Aturan pergaulan dalam masyarakat tentang tata krama dan rasa hormat.</p>
+          <div class="bg-amber-50 p-3 rounded-xl text-xs text-amber-900 font-semibold">
+            Contoh: Berbicara santun kepada guru dan orang tua.
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 border-2 border-sky-500 shadow-md space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-3xl">🪖</span>
+            <span class="text-xs font-extrabold bg-sky-100 text-sky-800 px-2.5 py-1 rounded-full">4. Norma Hukum</span>
+          </div>
+          <h4 class="font-display text-xl font-bold text-slate-800">Norma Hukum</h4>
+          <p class="text-sm text-slate-600">Aturan resmi yang dibuat oleh negara dan memiliki sanksi tegas.</p>
+          <div class="bg-sky-50 p-3 rounded-xl text-xs text-sky-900 font-semibold">
+            Contoh: Memakai helm saat naik sepeda motor, menaati rambu lalu lintas.
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 border-2 border-bugis-maroon shadow-md space-y-2.5 sm:col-span-2 lg:col-span-2">
+          <div class="flex items-center justify-between">
+            <span class="text-3xl">🏯</span>
+            <span class="text-xs font-extrabold bg-rose-100 text-bugis-maroon px-2.5 py-1 rounded-full">5. Norma Adat</span>
+          </div>
+          <h4 class="font-display text-xl font-bold text-slate-800">Norma Adat Istiadat</h4>
+          <p class="text-sm text-slate-600">Aturan tidak tertulis namun sangat dihormati dan berlaku turun-temurun di suatu daerah.</p>
+          <div class="bg-rose-50 p-3 rounded-xl text-xs text-bugis-maroon font-semibold">
+            Contoh di Bugis Bone: Mengucapkan "Tabe'" sambil membungkukkan badan saat melewati orang yang lebih tua, serta bermusyawarah (Tudang Sipulung).
+          </div>
+        </div>
+      </div>
+
+      <!-- Konten Tab 3: Nilai & Adat Bugis Bone -->
+      <div id="tab-bugis" class="materi-tab-content hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="bg-gradient-to-br from-amber-50 to-white rounded-3xl p-5 border-2 border-amber-400 shadow-md space-y-2">
+          <span class="inline-block bg-bugis-maroon text-amber-300 text-xs font-bold px-3 py-1 rounded-full">Budaya Santun</span>
+          <h4 class="font-display text-xl font-bold text-bugis-maroon">1. Mappatabe' / Tabe'</h4>
+          <p class="text-sm text-slate-700">Membungkukkan badan sedikit sambil mengulurkan tangan ke bawah dan mengucapkan <strong>"Tabe'"</strong> saat melewati orang yang lebih tua sebagai tanda permisi dan hormat.</p>
+        </div>
+
+        <div class="bg-gradient-to-br from-rose-50 to-white rounded-3xl p-5 border-2 border-rose-400 shadow-md space-y-2">
+          <span class="inline-block bg-bugis-maroon text-amber-300 text-xs font-bold px-3 py-1 rounded-full">3 Pilar Bugis</span>
+          <h4 class="font-display text-xl font-bold text-bugis-maroon">2. Sipakatau</h4>
+          <p class="text-sm text-slate-700">Artinya <strong>saling memanusiakan dan menghargai sesama</strong>. Tidak membeda-bedakan teman, tidak mengejek, dan memperlakukan semua orang dengan baik.</p>
+        </div>
+
+        <div class="bg-gradient-to-br from-amber-50 to-white rounded-3xl p-5 border-2 border-amber-400 shadow-md space-y-2">
+          <span class="inline-block bg-bugis-maroon text-amber-300 text-xs font-bold px-3 py-1 rounded-full">3 Pilar Bugis</span>
+          <h4 class="font-display text-xl font-bold text-bugis-maroon">3. Sipakalebbi</h4>
+          <p class="text-sm text-slate-700">Artinya <strong>saling memuliakan dan menghormati</strong>. Menghargai kelebihan orang lain, bertutur kata lembut, dan menghormati guru serta orang tua.</p>
+        </div>
+
+        <div class="bg-gradient-to-br from-emerald-50 to-white rounded-3xl p-5 border-2 border-emerald-400 shadow-md space-y-2">
+          <span class="inline-block bg-emerald-800 text-white text-xs font-bold px-3 py-1 rounded-full">3 Pilar Bugis</span>
+          <h4 class="font-display text-xl font-bold text-emerald-900">4. Sipakainge</h4>
+          <p class="text-sm text-slate-700">Artinya <strong>saling mengingatkan dalam kebaikan</strong>. Misalnya mengingatkan teman yang bermain di tepi jalan agar berhati-hati atau mengingatkan untuk beribadah.</p>
+        </div>
+
+        <div class="bg-gradient-to-br from-sky-50 to-white rounded-3xl p-5 border-2 border-sky-400 shadow-md space-y-2">
+          <span class="inline-block bg-sky-800 text-white text-xs font-bold px-3 py-1 rounded-full">Kehormatan Diri</span>
+          <h4 class="font-display text-xl font-bold text-sky-900">5. Siri'</h4>
+          <p class="text-sm text-slate-700">Artinya <strong>menjaga harga diri, kehormatan, dan rasa malu berbuat salah</strong> (seperti malu berbohong, malu mencontek, atau malu melanggar aturan).</p>
+        </div>
+
+        <div class="bg-gradient-to-br from-purple-50 to-white rounded-3xl p-5 border-2 border-purple-400 shadow-md space-y-2">
+          <span class="inline-block bg-purple-800 text-white text-xs font-bold px-3 py-1 rounded-full">Musyawarah & Syukur</span>
+          <h4 class="font-display text-xl font-bold text-purple-900">6. Tudang Sipulung & Mappadendang</h4>
+          <p class="text-sm text-slate-700"><strong>Tudang Sipulung</strong> adalah duduk bersama bermusyawarah untuk mengambil keputusan adil. <strong>Mappadendang / Mabbaca-baca</strong> adalah syukuran dan doa bersama setelah panen.</p>
+        </div>
+      </div>
+
+      <!-- Konten Tab 4: Manfaat & Pelestarian -->
+      <div id="tab-lestari" class="materi-tab-content hidden grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-white rounded-3xl p-6 border-2 border-emerald-500 shadow-md space-y-3">
+          <div class="text-3xl">🌟</div>
+          <h4 class="font-display text-xl font-bold text-emerald-800">Manfaat Menaati Norma Adat</h4>
+          <ul class="text-sm text-slate-700 space-y-2 list-disc pl-5">
+            <li>Hubungan antarwarga menjadi rukun dan harmonis.</li>
+            <li>Tercipta rasa saling menghormati.</li>
+            <li>Kehidupan bermasyarakat menjadi aman dan tertib.</li>
+            <li>Budaya daerah tetap lestari.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border-2 border-rose-500 shadow-md space-y-3">
+          <div class="text-3xl">⚠️</div>
+          <h4 class="font-display text-xl font-bold text-rose-800">Akibat Melanggar Norma Adat</h4>
+          <ul class="text-sm text-slate-700 space-y-2 list-disc pl-5">
+            <li>Mendapat teguran atau nasihat dari orang tua/tokoh adat.</li>
+            <li>Timbul rasa malu (Siri') dan penyesalan.</li>
+            <li>Dikucilkan oleh masyarakat sekitar.</li>
+            <li>Dikenai sanksi adat yang berlaku.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border-2 border-amber-500 shadow-md space-y-3">
+          <div class="text-3xl">👘</div>
+          <h4 class="font-display text-xl font-bold text-amber-800">Cara Melestarikan Adat Daerah</h4>
+          <ul class="text-sm text-slate-700 space-y-2 list-disc pl-5">
+            <li>Mempraktikkan budaya <em>tabe'</em> setiap hari.</li>
+            <li>Ikut serta dalam kegiatan adat bersama keluarga.</li>
+            <li>Mendengarkan cerita orang tua tentang sejarah adat.</li>
+            <li>Bangga memakai pakaian adat (Baju Bodo/Jas Tutup) dan berbahasa daerah dengan santun.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Ajakan Lanjut Bermain -->
+      <div class="bg-bugis-maroon text-white rounded-3xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4 border-4 border-bugis-gold shadow-lg">
+        <div>
+          <h4 class="font-display text-xl sm:text-2xl font-bold text-bugis-gold">Sudah Paham Materinya?</h4>
+          <p class="text-sm text-amber-100">Ayo uji pemahamanmu lewat Game Petualangan Solo atau Battle Tarik Tambang bersama temanmu!</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="navigateTo('solo-setup')" class="btn-3d bg-bugis-gold text-bugis-dark font-display font-bold px-5 py-3 rounded-2xl">
+            🎮 Main Solo
+          </button>
+          <button onclick="navigateTo('battle-setup')" class="btn-3d bg-sky-500 text-white font-display font-bold px-5 py-3 rounded-2xl">
+            ⚔️ Battle 2 Tim
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3A. PENGATURAN MODE SOLO (PETUALANGAN MANDIRI)
+    ========================================================== -->
+    <section id="view-solo-setup" class="hidden max-w-2xl mx-auto animate-pop">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border-4 border-bugis-gold shadow-2xl space-y-6">
+        <div class="text-center space-y-2">
+          <span class="inline-block bg-amber-100 text-amber-800 text-xs font-extrabold uppercase px-3 py-1 rounded-full">Mode Petualangan Mandiri</span>
+          <h2 class="font-display text-3xl font-bold text-bugis-maroon">Siapkan Karaktermu!</h2>
+          <p class="text-sm text-slate-600">Selesaikan 3 Level (12 Soal) untuk mendapatkan Sertifikat & Predikat Nilai!</p>
+        </div>
+
+        <!-- Input Nama Siswa -->
+        <div class="space-y-2">
+          <label for="solo-player-name" class="block font-bold text-slate-700 text-sm">Nama Lengkap Siswa / Panggilan:</label>
+          <input id="solo-player-name" type="text" maxlength="28" placeholder="Contoh: Andi Ayu / Muhammad Rizky" class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-300 focus:border-bugis-maroon focus:outline-none font-bold text-slate-800 text-base bg-amber-50/40" />
+        </div>
+
+        <!-- Pilih Avatar Karakter Bugis -->
+        <div class="space-y-2">
+          <label class="block font-bold text-slate-700 text-sm">Pilih Karakter Adat Bugis:</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="avatar-selector">
+            <button type="button" onclick="selectAvatar(0)" class="avatar-card border-4 border-bugis-maroon bg-amber-50 rounded-2xl p-3 text-center transition">
+              <div class="text-4xl mb-1">👧🏽</div>
+              <div class="font-bold text-xs text-bugis-maroon">Putri Baju Bodo</div>
+            </button>
+            <button type="button" onclick="selectAvatar(1)" class="avatar-card border-2 border-slate-200 bg-white hover:bg-slate-50 rounded-2xl p-3 text-center transition">
+              <div class="text-4xl mb-1">👦🏽</div>
+              <div class="font-bold text-xs text-slate-700">Putra Songkok Recca</div>
+            </button>
+            <button type="button" onclick="selectAvatar(2)" class="avatar-card border-2 border-slate-200 bg-white hover:bg-slate-50 rounded-2xl p-3 text-center transition">
+              <div class="text-4xl mb-1">🧕🏽</div>
+              <div class="font-bold text-xs text-slate-700">Andi Santun</div>
+            </button>
+            <button type="button" onclick="selectAvatar(3)" class="avatar-card border-2 border-slate-200 bg-white hover:bg-slate-50 rounded-2xl p-3 text-center transition">
+              <div class="text-4xl mb-1">🦸🏽‍♂️</div>
+              <div class="font-bold text-xs text-slate-700">Ksatria Bone</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Rincian 3 Level -->
+        <div class="bg-bugis-cream rounded-2xl p-4 border border-bugis-gold/60 space-y-2 text-xs sm:text-sm">
+          <div class="font-bold text-bugis-maroon">Peta Petualangan 3 Level:</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div class="bg-white p-2.5 rounded-xl border border-amber-200">
+              <span class="font-extrabold text-emerald-700 block">Level 1</span>
+              Mengenal Norma & Jenisnya
+            </div>
+            <div class="bg-white p-2.5 rounded-xl border border-amber-200">
+              <span class="font-extrabold text-amber-700 block">Level 2</span>
+              Nilai Luhur Adat Bugis
+            </div>
+            <div class="bg-white p-2.5 rounded-xl border border-amber-200">
+              <span class="font-extrabold text-sky-700 block">Level 3</span>
+              Studi Kasus Sehari-hari
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 pt-2">
+          <button onclick="navigateTo('home')" class="px-5 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+            ← Batal
+          </button>
+          <button onclick="startSoloGame()" class="flex-1 btn-3d bg-bugis-maroon hover:bg-rose-800 text-white font-display font-bold text-lg py-3.5 px-6 rounded-2xl border-2 border-bugis-gold">
+            🚀 Mulai Petualangan!
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3B. ARENA BERMAIN MODE SOLO
+    ========================================================== -->
+    <section id="view-solo-game" class="hidden max-w-3xl mx-auto space-y-5 animate-pop">
+      <!-- Bar Status Pemain -->
+      <div class="bg-white rounded-3xl p-4 border-2 border-bugis-gold shadow-md flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div id="solo-hud-avatar" class="w-12 h-12 rounded-2xl bg-amber-100 border-2 border-bugis-gold flex items-center justify-center text-2xl">👧🏽</div>
+          <div>
+            <div id="solo-hud-name" class="font-display font-bold text-slate-800 text-base sm:text-lg leading-tight">Andi Ayu</div>
+            <div id="solo-hud-level" class="text-xs font-extrabold text-bugis-maroon bg-rose-50 px-2 py-0.5 rounded-md inline-block">Level 1: Mengenal Norma</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <!-- Nyawa Hati -->
+          <div class="text-center">
+            <span class="block text-[10px] font-bold uppercase text-slate-400">Nyawa</span>
+            <div id="solo-hud-lives" class="text-lg tracking-wider">❤️❤️❤️❤️</div>
+          </div>
+          <!-- Streak -->
+          <div class="text-center bg-amber-50 px-3 py-1 rounded-xl border border-amber-200">
+            <span class="block text-[10px] font-bold uppercase text-amber-700">Beruntun</span>
+            <span id="solo-hud-streak" class="font-display font-bold text-amber-600 text-base">🔥 0</span>
+          </div>
+          <!-- Skor -->
+          <div class="text-center bg-emerald-50 px-3.5 py-1 rounded-xl border border-emerald-200">
+            <span class="block text-[10px] font-bold uppercase text-emerald-700">Poin</span>
+            <span id="solo-hud-score" class="font-display font-bold text-emerald-700 text-lg">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar Soal -->
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-xs font-bold text-slate-600 px-1">
+          <span id="solo-progress-text">Soal 1 dari 12</span>
+          <span id="solo-progress-pct">8%</span>
+        </div>
+        <div class="w-full h-3.5 bg-white rounded-full overflow-hidden border border-bugis-gold/60 p-0.5">
+          <div id="solo-progress-bar" class="h-full bg-gradient-to-r from-bugis-maroon to-bugis-gold rounded-full transition-all duration-300" style="width: 8%"></div>
+        </div>
+      </div>
+
+      <!-- Kartu Pertanyaan -->
+      <div id="solo-question-card" class="bg-white rounded-3xl p-6 sm:p-8 border-4 border-bugis-maroon shadow-xl space-y-6">
+        <div class="flex items-center justify-between gap-2">
+          <span id="solo-q-category" class="bg-bugis-sand text-bugis-maroon text-xs font-extrabold px-3 py-1 rounded-full">
+            Kategori Soal
+          </span>
+          <span class="text-xs font-bold text-slate-400">Pilih 1 jawaban paling tepat</span>
+        </div>
+
+        <h3 id="solo-q-text" class="font-display text-xl sm:text-2xl font-bold text-slate-800 leading-snug">
+          Memuat pertanyaan...
+        </h3>
+
+        <!-- Pilihan Jawaban -->
+        <div id="solo-options-container" class="grid grid-cols-1 gap-3">
+          <!-- Diisi via JS -->
+        </div>
+
+        <!-- Kotak Umpan Balik Edukatif -->
+        <div id="solo-feedback-box" class="hidden rounded-2xl p-4 border-2 space-y-2 animate-pop">
+          <div id="solo-feedback-title" class="font-display font-bold text-lg flex items-center gap-2"></div>
+          <p id="solo-feedback-desc" class="text-sm leading-relaxed"></p>
+          <div class="pt-2 flex justify-end">
+            <button onclick="nextSoloQuestion()" class="btn-3d bg-bugis-maroon text-white font-display font-bold px-6 py-2.5 rounded-xl text-sm">
+              Lanjut Soal Berikutnya ➔
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3C. HASIL & SERTIFIKAT MODE SOLO
+    ========================================================== -->
+    <section id="view-solo-result" class="hidden max-w-2xl mx-auto animate-pop">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border-4 border-bugis-gold shadow-2xl text-center space-y-6 relative overflow-hidden">
+        <div class="bugis-pattern-border h-3 w-full absolute top-0 left-0"></div>
+
+        <div class="pt-2 space-y-2">
+          <div id="result-trophy" class="text-6xl animate-float">🏆</div>
+          <span class="inline-block bg-amber-100 text-amber-800 text-xs font-extrabold uppercase px-3 py-1 rounded-full">Sertifikat Pencapaian Belajar</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-bugis-maroon">Selamat, <span id="res-player-name">Siswa</span>!</h2>
+          <p class="text-sm text-slate-600">Telah menyelesaikan Petualangan Norma dalam Adat Istiadat Budaya Bugis</p>
+        </div>
+
+        <!-- Nilai & Predikat Sesuai Rubrik Modul -->
+        <div class="grid grid-cols-3 gap-3 bg-bugis-cream p-4 rounded-2xl border-2 border-bugis-gold/60">
+          <div class="bg-white p-3 rounded-xl shadow-sm">
+            <span class="block text-xs font-bold text-slate-400">Nilai Akhir</span>
+            <span id="res-final-score" class="font-display text-3xl font-bold text-bugis-maroon">100</span>
+          </div>
+          <div class="bg-white p-3 rounded-xl shadow-sm">
+            <span class="block text-xs font-bold text-slate-400">Predikat</span>
+            <span id="res-grade" class="font-display text-3xl font-bold text-emerald-600">A</span>
+          </div>
+          <div class="bg-white p-3 rounded-xl shadow-sm">
+            <span class="block text-xs font-bold text-slate-400">Jawaban Benar</span>
+            <span id="res-correct-count" class="font-display text-2xl sm:text-3xl font-bold text-sky-600">12/12</span>
+          </div>
+        </div>
+
+        <div id="res-predicate-desc" class="bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold text-sm p-3.5 rounded-2xl">
+          Sangat Baik! Tujuan pembelajaran tercapai dengan sangat baik.
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button onclick="navigateTo('solo-setup')" class="btn-3d bg-bugis-gold text-bugis-dark font-display font-bold px-5 py-3 rounded-2xl">
+            🔄 Main Lagi
+          </button>
+          <button onclick="navigateTo('battle-setup')" class="btn-3d bg-sky-600 text-white font-display font-bold px-5 py-3 rounded-2xl">
+            ⚔️ Coba Mode Battle
+          </button>
+          <button onclick="navigateTo('home')" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
+            🏠 Beranda
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4A. PENGATURAN MODE BATTLE 2 PEMAIN / 2 TIM
+    ========================================================== -->
+    <section id="view-battle-setup" class="hidden max-w-3xl mx-auto animate-pop">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border-4 border-sky-600 shadow-2xl space-y-6">
+        <div class="text-center space-y-2">
+          <span class="inline-block bg-sky-100 text-sky-800 text-xs font-extrabold uppercase px-3 py-1 rounded-full">Mode Kompetitif Kelas / 2 Pemain</span>
+          <h2 class="font-display text-3xl font-bold text-slate-800">⚔️ Battle Tarik Tambang Adat!</h2>
+          <p class="text-sm text-slate-600 max-w-xl mx-auto">
+            Cocok dimainkan berdua di tablet/laptop atau antar-kelompok di proyektor kelas! Siapa yang menjawab paling cepat & benar akan menarik tali tambang ke wilayahnya!
+          </p>
+        </div>
+
+        <!-- Pengaturan Nama Kedua Tim -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Tim 1 (Merah / Marun Bugis) -->
+          <div class="bg-rose-50 p-5 rounded-3xl border-2 border-rose-400 space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">🚩</span>
+              <h3 class="font-display text-lg font-bold text-bugis-maroon">Pemain 1 / Tim Kiri</h3>
+            </div>
+            <input id="battle-p1-name" type="text" maxlength="20" value="Tim Lipa Sabbe" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-rose-300 focus:border-bugis-maroon focus:outline-none font-bold text-slate-800 bg-white" />
+            <p class="text-xs text-rose-800">
+              <strong>Kontrol:</strong> Klik/Sentuh layar kiri atau tombol keyboard <kbd class="bg-white px-1.5 py-0.5 rounded border font-mono">A</kbd> <kbd class="bg-white px-1.5 py-0.5 rounded border font-mono">S</kbd> <kbd class="bg-white px-1.5 py-0.5 rounded border font-mono">D</kbd> <kbd class="bg-white px-1.5 py-0.5 rounded border font-mono">F</kbd>
+            </p>
+          </div>
+
+          <!-- Tim 2 (Biru / Emas) -->
+          <div class="bg-sky-50 p-5 rounded-3xl border-2 border-sky-400 space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">🏴</span>
+              <h3 class="font-display text-lg font-bold text-sky-900">Pemain 2 / Tim Kanan</h3>
+            </div>
+            <input id="battle-p2-name" type="text" maxlength="20" value="Tim Songkok Recca" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-sky-300 focus:border-sky-600 focus:outline-none font-bold text-slate-800 bg-white" />
+            <p class="text-xs text-sky-800">
+              <strong>Kontrol:</strong> Klik/Sentuh layar kanan atau tombol keyboard <kbd class="bg-white px-1.5 py-0.5 rounded border font-mono">J</kbd> <kbd class="bg-white px-1.5 py-0.5 rounded border font-mono">K</kbd> <kbd class="bg-white px-1.5 py-0.5 rounded border font-mono">L</kbd> <kbd class="bg-white px-1.5 py-0.5 rounded border font-mono">;</kbd>
+            </p>
+          </div>
+        </div>
+
+        <!-- Jumlah Ronde -->
+        <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <span class="font-bold text-sm text-amber-900">Pilih Jumlah Ronde Pertandingan:</span>
+          <div class="flex gap-2">
+            <button type="button" onclick="setBattleRounds(7)" class="round-opt-btn bg-white border-2 border-slate-200 font-bold px-4 py-2 rounded-xl text-sm">7 Ronde</button>
+            <button type="button" onclick="setBattleRounds(10)" class="round-opt-btn bg-bugis-maroon text-white border-2 border-bugis-maroon font-bold px-4 py-2 rounded-xl text-sm">10 Ronde</button>
+            <button type="button" onclick="setBattleRounds(15)" class="round-opt-btn bg-white border-2 border-slate-200 font-bold px-4 py-2 rounded-xl text-sm">15 Ronde</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 pt-2">
+          <button onclick="navigateTo('home')" class="px-5 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
+            ← Kembali
+          </button>
+          <button onclick="startBattleGame()" class="flex-1 btn-3d bg-sky-600 hover:bg-sky-500 text-white font-display font-bold text-lg py-3.5 px-6 rounded-2xl border-2 border-sky-300">
+            🔔 Mulai Pertandingan Battle!
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4B. ARENA PERTANDINGAN BATTLE TARIK TAMBANG
+    ========================================================== -->
+    <section id="view-battle-game" class="hidden space-y-4 animate-pop">
+      <!-- Papan Skor & Visual Tarik Tambang -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border-4 border-bugis-gold shadow-xl space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <!-- Tim 1 -->
+          <div class="flex items-center gap-2.5">
+            <span class="w-10 h-10 rounded-xl bg-rose-100 text-bugis-maroon font-display font-bold flex items-center justify-center text-xl border-2 border-rose-400">1</span>
+            <div>
+              <div id="hud-b-p1-name" class="font-display font-bold text-bugis-maroon text-sm sm:text-lg leading-tight">Tim Lipa Sabbe</div>
+              <div class="text-xs font-extrabold text-rose-600">Skor: <span id="hud-b-p1-score" class="text-base">0</span></div>
+            </div>
+          </div>
+
+          <!-- Ronde Tengah -->
+          <div class="text-center bg-bugis-cream px-4 py-1.5 rounded-2xl border border-bugis-gold">
+            <span class="block text-[10px] font-extrabold uppercase text-slate-500">Ronde</span>
+            <span id="hud-b-round" class="font-display font-bold text-bugis-maroon text-base sm:text-lg">1 / 10</span>
+          </div>
+
+          <!-- Tim 2 -->
+          <div class="flex items-center gap-2.5 text-right">
+            <div>
+              <div id="hud-b-p2-name" class="font-display font-bold text-sky-900 text-sm sm:text-lg leading-tight">Tim Songkok Recca</div>
+              <div class="text-xs font-extrabold text-sky-600">Skor: <span id="hud-b-p2-score" class="text-base">0</span></div>
+            </div>
+            <span class="w-10 h-10 rounded-xl bg-sky-100 text-sky-900 font-display font-bold flex items-center justify-center text-xl border-2 border-sky-400">2</span>
+          </div>
+        </div>
+
+        <!-- Visual Tali Tambang Interaktif -->
+        <div class="relative h-14 bg-gradient-to-r from-rose-100 via-amber-50 to-sky-100 rounded-2xl border-2 border-slate-300 overflow-hidden flex items-center px-4">
+          <!-- Garis Batas Menang Kiri & Kanan -->
+          <div class="absolute left-[15%] top-0 bottom-0 w-1 bg-rose-500/40 border-r border-dashed border-rose-600"></div>
+          <div class="absolute right-[15%] top-0 bottom-0 w-1 bg-sky-500/40 border-l border-dashed border-sky-600"></div>
+          <!-- Garis Tengah -->
+          <div class="absolute left-1/2 top-0 bottom-0 w-0.5 bg-slate-400"></div>
+
+          <!-- Tali Tambang -->
+          <div class="w-full h-3 bg-amber-700 rounded-full shadow-inner relative"></div>
+
+          <!-- Penanda Bendera / Simpul Tengah yang Bergerak -->
+          <div id="battle-rope-marker" class="rope-transition absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex items-center gap-1 bg-white px-2.5 py-1 rounded-full border-2 border-bugis-maroon shadow-lg z-10" style="left: 50%;">
+            <span class="text-base">👧🏽</span>
+            <span class="text-lg">🎗️</span>
+            <span class="text-base">👦🏽</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Soal Battle Bersama di Tengah -->
+      <div class="bg-bugis-maroon text-white rounded-3xl p-5 sm:p-6 border-4 border-bugis-gold shadow-lg text-center space-y-2">
+        <span id="battle-q-cat" class="inline-block bg-amber-400/20 text-amber-200 text-xs font-bold px-3 py-0.5 rounded-full">Pertanyaan Adu Cepat</span>
+        <h3 id="battle-q-text" class="font-display text-lg sm:text-2xl font-bold leading-snug">
+          Memuat pertanyaan battle...
+        </h3>
+        <div id="battle-round-banner" class="hidden text-sm font-extrabold bg-white text-bugis-maroon px-4 py-1.5 rounded-full inline-block animate-pop">
+          Hasil Ronde!
+        </div>
+      </div>
+
+      <!-- Arena Split Screen: 2 Panel Jawaban Berdampingan -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Panel Jawaban Tim 1 (Kiri) -->
+        <div id="battle-p1-panel" class="bg-rose-50/90 rounded-3xl p-4 sm:p-5 border-4 border-rose-400 shadow-md space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-display font-bold text-bugis-maroon text-base">🚩 <span id="panel-p1-label">Tim 1</span></span>
+            <span id="p1-status-badge" class="text-xs font-extrabold bg-white text-rose-700 px-2.5 py-1 rounded-lg border border-rose-200">Siap Menjawab!</span>
+          </div>
+          <div id="battle-p1-options" class="grid grid-cols-1 gap-2.5">
+            <!-- Tombol Jawaban Tim 1 -->
+          </div>
+        </div>
+
+        <!-- Panel Jawaban Tim 2 (Kanan) -->
+        <div id="battle-p2-panel" class="bg-sky-50/90 rounded-3xl p-4 sm:p-5 border-4 border-sky-400 shadow-md space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-display font-bold text-sky-900 text-base">🏴 <span id="panel-p2-label">Tim 2</span></span>
+            <span id="p2-status-badge" class="text-xs font-extrabold bg-white text-sky-700 px-2.5 py-1 rounded-lg border border-sky-200">Siap Menjawab!</span>
+          </div>
+          <div id="battle-p2-options" class="grid grid-cols-1 gap-2.5">
+            <!-- Tombol Jawaban Tim 2 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4C. PENGUMUMAN PEMENANG BATTLE
+    ========================================================== -->
+    <section id="view-battle-result" class="hidden max-w-2xl mx-auto animate-pop">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border-4 border-bugis-gold shadow-2xl text-center space-y-6">
+        <div class="text-6xl animate-float">👑</div>
+        <div class="space-y-1">
+          <span class="inline-block bg-amber-100 text-amber-800 text-xs font-extrabold uppercase px-3 py-1 rounded-full">Hasil Akhir Battle Tarik Tambang</span>
+          <h2 id="battle-winner-title" class="font-display text-3xl sm:text-4xl font-bold text-bugis-maroon">Tim Lipa Sabbe Menang!</h2>
+          <p id="battle-winner-subtitle" class="text-sm text-slate-600">Luar biasa! Kerja sama dan pemahaman norma adat kalian sangat hebat!</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 bg-bugis-cream p-4 rounded-2xl border-2 border-bugis-gold/60">
+          <div class="bg-white p-4 rounded-xl border-2 border-rose-300">
+            <span id="res-b-p1-name" class="block font-bold text-sm text-bugis-maroon">Tim 1</span>
+            <span id="res-b-p1-score" class="font-display text-4xl font-bold text-rose-600">0</span>
+          </div>
+          <div class="bg-white p-4 rounded-xl border-2 border-sky-300">
+            <span id="res-b-p2-name" class="block font-bold text-sm text-sky-900">Tim 2</span>
+            <span id="res-b-p2-score" class="font-display text-4xl font-bold text-sky-600">0</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="startBattleGame()" class="btn-3d bg-sky-600 text-white font-display font-bold px-6 py-3 rounded-2xl">
+            🔄 Tanding Ulang
+          </button>
+          <button onclick="navigateTo('home')" class="px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
+            🏠 Kembali ke Beranda
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-bugis-dark text-amber-100/80 text-center py-4 px-4 text-xs border-t-2 border-bugis-gold mt-auto">
+    <p class="font-semibold">Media Pembelajaran Digital IPS Kelas 4 SD • Norma dalam Adat Istiadat Daerahku (Budaya Bugis Bone)</p>
+    <p class="text-amber-300/70 mt-0.5">Belajar dengan gembira • Sipakatau, Sipakalebbi, Sipakainge</p>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT: AUDIO, BANK SOAL MODUL, LOGIKA GAME SOLO & BATTLE
+  ========================================================== -->
+  <script>
+    /* -----------------------------------------------------------
+       1. SISTEM EFEK SUARA WEB AUDIO API (TANPA FILE EKSTERNAL)
+    ------------------------------------------------------------ */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, type, duration, startTimeOffset = 0, gainVal = 0.15) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + startTimeOffset);
+
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime + startTimeOffset);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + startTimeOffset + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(audioCtx.currentTime + startTimeOffset);
+        osc.stop(audioCtx.currentTime + startTimeOffset + duration);
+      } catch (e) {
+        // Abaikan jika browser membatasi audio sebelum interaksi
+      }
+    }
+
+    const sfx = {
+      click: () => playTone(520, 'sine', 0.08, 0, 0.1),
+      correct: () => {
+        playTone(523.25, 'triangle', 0.14, 0, 0.18);     // C5
+        playTone(659.25, 'triangle', 0.14, 0.1, 0.18);   // E5
+        playTone(783.99, 'triangle', 0.25, 0.2, 0.2);    // G5
+      },
+      wrong: () => {
+        playTone(240, 'sawtooth', 0.18, 0, 0.14);
+        playTone(190, 'sawtooth', 0.26, 0.14, 0.14);
+      },
+      tug: () => {
+        playTone(392, 'square', 0.1, 0, 0.12);
+        playTone(587.33, 'square', 0.16, 0.08, 0.14);
+      },
+      win: () => {
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((n, i) => playTone(n, 'triangle', 0.24, i * 0.12, 0.2));
+      }
+    };
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('btn-sound');
+      btn.textContent = soundEnabled ? '🔊' : '🔇';
+      showToast(soundEnabled ? 'Suara efek diaktifkan' : 'Suara efek dimatikan');
+    }
+
+    /* -----------------------------------------------------------
+       2. BANK SOAL LENGKAP BERDASARKAN MODUL AJAR & LKPD (20 SOAL)
+    ------------------------------------------------------------ */
+    const QUESTION_BANK = [
+      // LEVEL 1: Pengertian Norma, Adat Istiadat & 5 Jenis Norma
+      {
+        level: 1,
+        category: "Pengertian Norma",
+        question: "Aturan yang menjadi pedoman bersikap dan berperilaku dalam masyarakat agar hidup tertib dan rukun disebut …",
+        options: ["Norma", "Hobi", "Permainan", "Pekerjaan"],
+        answer: 0,
+        explanation: "Norma adalah aturan yang menjadi pedoman berperilaku agar kehidupan bermasyarakat berjalan tertib, aman, dan rukun."
+      },
+      {
+        level: 1,
+        category: "Pengertian Adat Istiadat",
+        question: "Kebiasaan yang dilakukan secara turun-temurun oleh masyarakat suatu daerah disebut …",
+        options: ["Pakaian daerah", "Adat istiadat", "Alat transportasi", "Jadwal piket"],
+        answer: 1,
+        explanation: "Adat istiadat adalah kebiasaan turun-temurun masyarakat suatu daerah yang mengandung norma dan nilai luhur."
+      },
+      {
+        level: 1,
+        category: "Jenis-Jenis Norma (LKPD 2)",
+        question: "Berdoa sebelum memulai pelajaran di kelas merupakan contoh penerapan dari …",
+        options: ["Norma hukum", "Norma adat", "Norma agama", "Norma kesopanan"],
+        answer: 2,
+        explanation: "Berdoa dan beribadah adalah aturan yang bersumber dari Tuhan Yang Maha Esa, yaitu Norma Agama."
+      },
+      {
+        level: 1,
+        category: "Jenis-Jenis Norma (LKPD 2)",
+        question: "Berkata jujur kepada guru dan tidak menyakiti hati teman termasuk contoh dari …",
+        options: ["Norma kesusilaan", "Norma hukum", "Norma lalu lintas", "Norma olahraga"],
+        answer: 0,
+        explanation: "Norma kesusilaan bersumber dari hati nurani manusia, seperti bersikap jujur dan tidak menyakiti sesama."
+      },
+      {
+        level: 1,
+        category: "Jenis-Jenis Norma (LKPD 2)",
+        question: "Memakai helm saat dibonceng sepeda motor di jalan raya merupakan contoh pelaksanaan …",
+        options: ["Norma agama", "Norma kesusilaan", "Norma hukum", "Norma adat"],
+        answer: 2,
+        explanation: "Memakai helm adalah aturan resmi negara untuk keselamatan berlalu lintas sehingga termasuk Norma Hukum."
+      },
+      {
+        level: 1,
+        category: "Jenis-Jenis Norma (LKPD 2)",
+        question: "Berbicara dengan bahasa yang santun dan lembut kepada guru serta orang tua merupakan contoh …",
+        options: ["Norma kesopanan", "Norma hukum", "Norma ekonomi", "Norma alam"],
+        answer: 0,
+        explanation: "Berbicara santun kepada orang yang lebih tua adalah bagian dari tata krama dalam Norma Kesopanan."
+      },
+
+      // LEVEL 2: Nilai-Nilai Adat Bugis Kabupaten Bone (LKPD 3)
+      {
+        level: 2,
+        category: "Budaya Bugis Bone",
+        question: "Membungkukkan badan sambil mengucapkan kata permisi saat berjalan melewati orang yang lebih tua di Bugis disebut …",
+        options: ["Mappatabe' / Tabe'", "Mappadendang", "Tudang Sipulung", "Siri'"],
+        answer: 0,
+        explanation: "Mappatabe' atau mengucapkan 'Tabe'' adalah tradisi santun masyarakat Bugis sebagai tanda hormat kepada orang yang lebih tua."
+      },
+      {
+        level: 2,
+        category: "Nilai Luhur Bugis (LKPD 3)",
+        question: "Nilai budaya Bugis 'Sipakatau' memiliki arti …",
+        options: ["Saling memanusiakan dan menghargai sesama", "Saling bersaing agar menang sendiri", "Saling menjauhi teman berbeda", "Saling menyalahkan saat gagal"],
+        answer: 0,
+        explanation: "Sipakatau berarti saling memanusiakan dan menghargai sesama tanpa membeda-bedakan."
+      },
+      {
+        level: 2,
+        category: "Nilai Luhur Bugis (LKPD 3)",
+        question: "Nilai budaya Bugis 'Sipakalebbi' berarti …",
+        options: ["Saling memuliakan dan menghormati", "Saling melupakan jasa teman", "Saling berebut makanan", "Saling berdebat keras"],
+        answer: 0,
+        explanation: "Sipakalebbi berarti saling memuliakan dan menghormati satu sama lain."
+      },
+      {
+        level: 2,
+        category: "Nilai Luhur Bugis (LKPD 3)",
+        question: "Dalam budaya Bugis, kebiasaan saling mengingatkan dalam kebaikan disebut …",
+        options: ["Sipakainge", "Sipakatau", "Mabbaca-baca", "Baju Bodo"],
+        answer: 0,
+        explanation: "Sipakainge berasal dari kata 'inge' (ingat), artinya saling mengingatkan dalam kebaikan."
+      },
+      {
+        level: 2,
+        category: "Musyawarah Bugis (LKPD 3)",
+        question: "Tradisi duduk bersama untuk bermusyawarah mengambil keputusan dalam budaya Bugis disebut …",
+        options: ["Tudang Sipulung", "Mappatabe'", "Lipa Sabbe", "Songkok Recca"],
+        answer: 0,
+        explanation: "Tudang Sipulung artinya duduk berkumpul bersama untuk bermusyawarah mencapai mufakat."
+      },
+      {
+        level: 2,
+        category: "Nilai Kehormatan Bugis",
+        question: "Nilai 'Siri'' dalam budaya masyarakat Bugis mengajarkan kita untuk …",
+        options: ["Menjaga harga diri dan rasa malu berbuat salah", "Malu bertanya saat pelajaran", "Sombong kepada teman", "Takut mencoba hal baru"],
+        answer: 0,
+        explanation: "Siri' adalah prinsip menjaga harga diri, kehormatan, serta rasa malu apabila melakukan perbuatan tercela atau melanggar aturan."
+      },
+      {
+        level: 2,
+        category: "Tradisi Syukuran Bugis",
+        question: "Tradisi syukuran dan doa bersama setelah panen padi di daerah Bugis dikenal dengan nama …",
+        options: ["Mappadendang & Mabbaca-baca", "Tudang Sipulung", "Mappatabe'", "Sipakalebbi"],
+        answer: 0,
+        explanation: "Mappadendang dan Mabbaca-baca adalah tradisi ungkapan rasa syukur dan doa bersama setelah panen."
+      },
+
+      // LEVEL 3: Studi Kasus & Pelestarian Adat (LKPD 1 & LKPD 4)
+      {
+        level: 3,
+        category: "Studi Kasus LKPD 3",
+        question: "Andi Ayu melihat Nenek membawa belanjaan berat, lalu berkata 'Tabe', Nek, biar saya bantu.' Sikap Andi Ayu mencerminkan nilai …",
+        options: ["Sipakatau dan Mappatabe'", "Melanggar norma adat", "Tidak peduli sesama", "Norma hukum jalan raya"],
+        answer: 0,
+        explanation: "Andi Ayu mengucapkan 'Tabe'' dan memuliakan/membantu Nenek sesuai nilai Sipakatau dan Sipakalebbi."
+      },
+      {
+        level: 3,
+        category: "Studi Kasus LKPD 3",
+        question: "Sore hari, Andi Ayu mengingatkan temannya yang bermain di tepi jalan raya agar lebih berhati-hati. Perilaku ini menerapkan nilai …",
+        options: ["Sipakainge", "Tudang Sipulung", "Mappadendang", "Norma hukum"],
+        answer: 0,
+        explanation: "Mengingatkan teman demi keselamatan dan kebaikan adalah wujud nyata nilai Sipakainge."
+      },
+      {
+        level: 3,
+        category: "Manfaat Norma Adat",
+        question: "Apa manfaat utama jika seluruh warga menaati norma adat di lingkungannya?",
+        options: ["Hidup rukun, tertib, dan budaya lestari", "Warga menjadi sering bertengkar", "Aturan menjadi tidak berguna", "Budaya daerah cepat hilang"],
+        answer: 0,
+        explanation: "Menaati norma adat membuat hubungan antarwarga rukun, tertib, dan menjaga kelestarian budaya daerah."
+      },
+      {
+        level: 3,
+        category: "Akibat Melanggar Norma",
+        question: "Apa akibatnya jika seseorang melanggar norma adat istiadat di masyarakat?",
+        options: ["Ditegur, dinasihati, atau dikenai sanksi adat", "Mendapat hadiah piala emas", "Dipuji oleh seluruh warga", "Menjadi ketua adat"],
+        answer: 0,
+        explanation: "Pelanggar norma adat akan mendapat teguran, nasihat, rasa malu (siri'), hingga sanksi adat."
+      },
+      {
+        level: 3,
+        category: "Pelestarian Budaya (LKPD 4)",
+        question: "Manakah perilaku di bawah ini yang menunjukkan sikap melestarikan adat istiadat daerah?",
+        options: ["Bangga memakai pakaian adat & berbahasa daerah santun", "Mengejek tradisi dari daerah lain", "Malu menggunakan pakaian adat sendiri", "Membuang sampah di acara adat"],
+        answer: 0,
+        explanation: "Bangga mengenakan busana adat (seperti Baju Bodo/Jas Tutup) dan berbahasa daerah santun ikut melestarikan budaya."
+      },
+      {
+        level: 3,
+        category: "Evaluasi Perilaku (LKPD 1)",
+        question: "Keluarga besar berkumpul bermusyawarah (Tudang Sipulung) untuk menentukan acara syukuran. Apakah perilaku ini sesuai norma?",
+        options: ["Ya, karena menghargai pendapat bersama", "Tidak, karena membuang waktu", "Tidak, karena dilarang adat", "Ya, karena merupakan norma hukum"],
+        answer: 0,
+        explanation: "Bermusyawarah (Tudang Sipulung) sangat sesuai norma karena setiap pendapat dihargai demi keputusan yang adil."
+      },
+      {
+        level: 3,
+        category: "Evaluasi Perilaku (LKPD 1)",
+        question: "Berbicara kasar dan membentak orang yang lebih tua adalah perbuatan yang …",
+        options: ["Melanggar norma kesopanan & adat", "Sesuai dengan nilai Sipakalebbi", "Mencerminkan budaya Tabe'", "Dianjurkan dalam pergaulan"],
+        answer: 0,
+        explanation: "Berbicara kasar kepada orang tua melanggar norma kesopanan dan bertentangan dengan nilai Sipakalebbi."
+      }
+    ];
+
+    /* -----------------------------------------------------------
+       3. NAVIGASI & UTILITAS UI
+    ------------------------------------------------------------ */
+    const VIEWS = ['home', 'materi', 'solo-setup', 'solo-game', 'solo-result', 'battle-setup', 'battle-game', 'battle-result'];
+
+    function navigateTo(viewName) {
+      sfx.click();
+      VIEWS.forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.add('hidden');
+      });
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.remove('hidden');
+
+      const btnHomeNav = document.getElementById('btn-home-nav');
+      if (viewName === 'home') {
+        btnHomeNav.classList.add('hidden');
+      } else {
+        btnHomeNav.classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(message) {
+      const box = document.getElementById('toast-box');
+      const msg = document.getElementById('toast-msg');
+      msg.innerHTML = `<span>✨</span> <span>${message}</span>`;
+      box.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-4');
+      }, 2600);
+    }
+
+    function copyShareLink() {
+      sfx.click();
+      const url = window.location.href;
+      const tempInput = document.createElement('input');
+      tempInput.value = url;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Tautan game berhasil disalin! Siap dibagikan ke siswa.');
+      } catch (err) {
+        showToast('Salin alamat URL di bagian atas browser Anda.');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function launchConfetti() {
+      const colors = ['#E5A93B', '#6E131B', '#10B981', '#0284C7', '#EC4899'];
+      for (let i = 0; i < 45; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = (Math.random() * 1.8 + 1.6) + 's';
+        piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 3600);
+      }
+    }
+
+    /* -----------------------------------------------------------
+       4. LOGIKA TAB MATERI PINTAR
+    ------------------------------------------------------------ */
+    function switchMateriTab(tabId) {
+      sfx.click();
+      document.querySelectorAll('.materi-tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.materi-tab-btn').forEach(btn => {
+        btn.classList.remove('bg-bugis-maroon', 'text-white', 'shadow');
+        btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+      });
+      const activeBtn = document.getElementById('btn-' + tabId);
+      activeBtn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+      activeBtn.classList.add('bg-bugis-maroon', 'text-white', 'shadow');
+    }
+
+    /* -----------------------------------------------------------
+       5. LOGIKA MODE SOLO (PETUALANGAN MANDIRI 3 LEVEL)
+    ------------------------------------------------------------ */
+    const AVATARS = ['👧🏽', '👦🏽', '🧕🏽', '🦸🏽‍♂️'];
+    let soloState = {
+      name: 'Andi Ayu',
+      avatarIdx: 0,
+      questions: [],
+      currentIndex: 0,
+      score: 0,
+      correctCount: 0,
+      lives: 4,
+      streak: 0,
+      answered: false
+    };
+
+    function selectAvatar(idx) {
+      sfx.click();
+      soloState.avatarIdx = idx;
+      const cards = document.querySelectorAll('.avatar-card');
+      cards.forEach((c, i) => {
+        if (i === idx) {
+          c.className = 'avatar-card border-4 border-bugis-maroon bg-amber-50 rounded-2xl p-3 text-center transition scale-105';
+        } else {
+          c.className = 'avatar-card border-2 border-slate-200 bg-white hover:bg-slate-50 rounded-2xl p-3 text-center transition';
+        }
+      });
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startSoloGame() {
+      const nameInput = document.getElementById('solo-player-name').value.trim();
+      soloState.name = nameInput || 'Siswa Hebat Kelas 4';
+
+      // Ambil 4 soal per level (total 12 soal berurutan dari Level 1 -> Level 2 -> Level 3)
+      const lvl1 = shuffleArray(QUESTION_BANK.filter(q => q.level === 1)).slice(0, 4);
+      const lvl2 = shuffleArray(QUESTION_BANK.filter(q => q.level === 2)).slice(0, 4);
+      const lvl3 = shuffleArray(QUESTION_BANK.filter(q => q.level === 3)).slice(0, 4);
+
+      soloState.questions = [...lvl1, ...lvl2, ...lvl3];
+      soloState.currentIndex = 0;
+      soloState.score = 0;
+      soloState.correctCount = 0;
+      soloState.lives = 4;
+      soloState.streak = 0;
+      soloState.answered = false;
+
+      document.getElementById('solo-hud-name').textContent = soloState.name;
+      document.getElementById('solo-hud-avatar').textContent = AVATARS[soloState.avatarIdx];
+
+      navigateTo('solo-game');
+      renderSoloQuestion();
+    }
+
+    function renderSoloQuestion() {
+      const q = soloState.questions[soloState.currentIndex];
+      const total = soloState.questions.length;
+      const num = soloState.currentIndex + 1;
+      soloState.answered = false;
+
+      // Update HUD
+      const levelTitles = {
+        1: 'Level 1: Mengenal Norma',
+        2: 'Level 2: Nilai Adat Bugis',
+        3: 'Level 3: Studi Kasus Nyata'
+      };
+      document.getElementById('solo-hud-level').textContent = levelTitles[q.level];
+      document.getElementById('solo-hud-lives').textContent = '❤️'.repeat(Math.max(0, soloState.lives)) + '🤍'.repeat(Math.max(0, 4 - soloState.lives));
+      document.getElementById('solo-hud-streak').textContent = `🔥 ${soloState.streak}`;
+      document.getElementById('solo-hud-score').textContent = soloState.score;
+
+      // Update Progress
+      const pct = Math.round((num / total) * 100);
+      document.getElementById('solo-progress-text').textContent = `Soal ${num} dari ${total}`;
+      document.getElementById('solo-progress-pct').textContent = `${pct}%`;
+      document.getElementById('solo-progress-bar').style.width = `${pct}%`;
+
+      // Update Pertanyaan
+      document.getElementById('solo-q-category').textContent = q.category;
+      document.getElementById('solo-q-text').textContent = q.question;
+
+      // Sembunyikan feedback
+      document.getElementById('solo-feedback-box').classList.add('hidden');
+
+      // Acak urutan opsi sambil menyimpan kunci jawaban benar
+      const indexedOptions = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+      const shuffledOptions = shuffleArray(indexedOptions);
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const container = document.getElementById('solo-options-container');
+      container.innerHTML = '';
+
+      shuffledOptions.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'solo-opt-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-bugis-maroon bg-slate-50 hover:bg-amber-50/70 font-semibold text-slate-800 flex items-center gap-3.5 transition-all';
+        btn.dataset.correct = opt.isCorrect ? '1' : '0';
+        btn.innerHTML = `
+          <span class="w-9 h-9 rounded-xl bg-white border-2 border-slate-300 font-display font-bold text-bugis-maroon flex items-center justify-center shrink-0">${letters[i]}</span>
+          <span class="text-sm sm:text-base">${opt.text}</span>
+        `;
+        btn.onclick = () => handleSoloAnswer(btn, opt.isCorrect, q.explanation);
+        container.appendChild(btn);
+      });
+    }
+
+    function handleSoloAnswer(clickedBtn, isCorrect, explanation) {
+      if (soloState.answered) return;
+      soloState.answered = true;
+
+      const allBtns = document.querySelectorAll('.solo-opt-btn');
+      allBtns.forEach(b => {
+        b.disabled = true;
+        if (b.dataset.correct === '1') {
+          b.classList.remove('border-slate-200', 'bg-slate-50');
+          b.classList.add('border-emerald-600', 'bg-emerald-100', 'text-emerald-950');
+        }
+      });
+
+      const fbBox = document.getElementById('solo-feedback-box');
+      const fbTitle = document.getElementById('solo-feedback-title');
+      const fbDesc = document.getElementById('solo-feedback-desc');
+      fbBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'text-emerald-900', 'bg-rose-50', 'border-rose-400', 'text-rose-900');
+
+      if (isCorrect) {
+        sfx.correct();
+        soloState.correctCount++;
+        soloState.streak++;
+        const bonus = soloState.streak >= 3 ? 20 : 0;
+        soloState.score += (100 + bonus);
+
+        fbBox.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-900');
+        fbTitle.innerHTML = `<span>🎉</span> <span>Hebat! Jawabanmu Benar! ${bonus > 0 ? '(+20 Bonus Beruntun!)' : ''}</span>`;
+      } else {
+        sfx.wrong();
+        soloState.streak = 0;
+        soloState.lives = Math.max(0, soloState.lives - 1);
+        clickedBtn.classList.remove('border-slate-200', 'bg-slate-50');
+        clickedBtn.classList.add('border-rose-600', 'bg-rose-100', 'text-rose-950', 'animate-shake');
+
+        fbBox.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-900');
+        fbTitle.innerHTML = `<span>💡</span> <span>Kurang Tepat, Yuk Belajar!</span>`;
+      }
+
+      // Perbarui HUD langsung
+      document.getElementById('solo-hud-lives').textContent = '❤️'.repeat(Math.max(0, soloState.lives)) + '🤍'.repeat(Math.max(0, 4 - soloState.lives));
+      document.getElementById('solo-hud-streak').textContent = `🔥 ${soloState.streak}`;
+      document.getElementById('solo-hud-score').textContent = soloState.score;
+
+      fbDesc.textContent = explanation;
+    }
+
+    function nextSoloQuestion() {
+      sfx.click();
+      soloState.currentIndex++;
+      if (soloState.currentIndex >= soloState.questions.length || soloState.lives <= 0) {
+        finishSoloGame();
+      } else {
+        renderSoloQuestion();
+      }
+    }
+
+    function finishSoloGame() {
+      const total = soloState.questions.length;
+      // Konversi nilai skala 0 - 100 sesuai rumus modul: (skor perolehan / skor maksimal) x 100
+      const nilaiAkhir = Math.round((soloState.correctCount / total) * 100);
+
+      let predikat = 'D';
+      let ket = 'Perlu Bimbingan — Belum mencapai tujuan; ayo baca ulang Kartu Materi Pintar lalu coba lagi!';
+      let trophy = '🌱';
+
+      if (nilaiAkhir >= 86) {
+        predikat = 'A';
+        ket = 'Sangat Baik! Tujuan pembelajaran tercapai dengan sangat baik. Kamu duta budaya Bugis!';
+        trophy = '🏆';
+      } else if (nilaiAkhir >= 71) {
+        predikat = 'B';
+        ket = 'Baik! Tujuan pembelajaran tercapai dengan baik. Pertahankan sikap santunmu!';
+        trophy = '🥈';
+      } else if (nilaiAkhir >= 56) {
+        predikat = 'C';
+        ket = 'Cukup — Tujuan pembelajaran tercapai, perlu sedikit penguatan materi lagi.';
+        trophy = '🥉';
+      }
+
+      document.getElementById('res-player-name').textContent = soloState.name;
+      document.getElementById('res-final-score').textContent = nilaiAkhir;
+      document.getElementById('res-grade').textContent = predikat;
+      document.getElementById('res-correct-count').textContent = `${soloState.correctCount}/${total}`;
+      document.getElementById('res-predicate-desc').textContent = ket;
+      document.getElementById('result-trophy').textContent = trophy;
+
+      navigateTo('solo-result');
+      if (nilaiAkhir >= 71) {
+        sfx.win();
+        launchConfetti();
+      }
+    }
+
+    /* -----------------------------------------------------------
+       6. LOGIKA MODE BATTLE 2 PEMAIN / 2 TIM (TARIK TAMBANG)
+    ------------------------------------------------------------ */
+    let battleState = {
+      p1Name: 'Tim Lipa Sabbe',
+      p2Name: 'Tim Songkok Recca',
+      totalRounds: 10,
+      currentRound: 0,
+      p1Score: 0,
+      p2Score: 0,
+      ropePos: 50, // 50 = tengah; < 50 condong ke Tim 1 (Kiri); > 50 condong ke Tim 2 (Kanan)
+      questions: [],
+      p1Locked: false,
+      p2Locked: false,
+      roundOver: false,
+      currentOptions: []
+    };
+
+    function setBattleRounds(num) {
+      sfx.click();
+      battleState.totalRounds = num;
+      document.querySelectorAll('.round-opt-btn').forEach(btn => {
+        if (btn.textContent.startsWith(num + ' ')) {
+          btn.className = 'round-opt-btn bg-bugis-maroon text-white border-2 border-bugis-maroon font-bold px-4 py-2 rounded-xl text-sm';
+        } else {
+          btn.className = 'round-opt-btn bg-white border-2 border-slate-200 font-bold px-4 py-2 rounded-xl text-sm';
+        }
+      });
+    }
+
+    function startBattleGame() {
+      const p1 = document.getElementById('battle-p1-name').value.trim();
+      const p2 = document.getElementById('battle-p2-name').value.trim();
+      battleState.p1Name = p1 || 'Tim Lipa Sabbe';
+      battleState.p2Name = p2 || 'Tim Songkok Recca';
+
+      battleState.currentRound = 0;
+      battleState.p1Score = 0;
+      battleState.p2Score = 0;
+      battleState.ropePos = 50;
+      battleState.questions = shuffleArray(QUESTION_BANK).slice(0, battleState.totalRounds);
+
+      document.getElementById('hud-b-p1-name').textContent = battleState.p1Name;
+      document.getElementById('hud-b-p2-name').textContent = battleState.p2Name;
+      document.getElementById('panel-p1-label').textContent = battleState.p1Name;
+      document.getElementById('panel-p2-label').textContent = battleState.p2Name;
+
+      navigateTo('battle-game');
+      renderBattleRound();
+    }
+
+    function renderBattleRound() {
+      const q = battleState.questions[battleState.currentRound];
+      battleState.p1Locked = false;
+      battleState.p2Locked = false;
+      battleState.roundOver = false;
+
+      // Update HUD
+      document.getElementById('hud-b-p1-score').textContent = battleState.p1Score;
+      document.getElementById('hud-b-p2-score').textContent = battleState.p2Score;
+      document.getElementById('hud-b-round').textContent = `${battleState.currentRound + 1} / ${battleState.totalRounds}`;
+      document.getElementById('battle-rope-marker').style.left = `${battleState.ropePos}%`;
+
+      document.getElementById('battle-q-cat').textContent = q.category;
+      document.getElementById('battle-q-text').textContent = q.question;
+
+      const banner = document.getElementById('battle-round-banner');
+      banner.classList.add('hidden');
+
+      document.getElementById('p1-status-badge').textContent = 'Siap Menjawab!';
+      document.getElementById('p1-status-badge').className = 'text-xs font-extrabold bg-white text-rose-700 px-2.5 py-1 rounded-lg border border-rose-200';
+      document.getElementById('p2-status-badge').textContent = 'Siap Menjawab!';
+      document.getElementById('p2-status-badge').className = 'text-xs font-extrabold bg-white text-sky-700 px-2.5 py-1 rounded-lg border border-sky-200';
+
+      // Acak opsi jawaban untuk ronde ini
+      const indexedOptions = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+      battleState.currentOptions = shuffleArray(indexedOptions);
+
+      const p1Keys = ['A', 'S', 'D', 'F'];
+      const p2Keys = ['J', 'K', 'L', ';'];
+
+      const p1Container = document.getElementById('battle-p1-options');
+      const p2Container = document.getElementById('battle-p2-options');
+      p1Container.innerHTML = '';
+      p2Container.innerHTML = '';
+
+      battleState.currentOptions.forEach((opt, idx) => {
+        // Tombol Tim 1
+        const btn1 = document.createElement('button');
+        btn1.type = 'button';
+        btn1.id = `b-p1-opt-${idx}`;
+        btn1.className = 'w-full text-left p-3.5 rounded-2xl border-2 border-rose-200 hover:border-bugis-maroon bg-white hover:bg-rose-100/60 font-bold text-slate-800 flex items-center gap-3 transition active:scale-95';
+        btn1.innerHTML = `
+          <span class="w-8 h-8 rounded-lg bg-bugis-maroon text-white font-mono text-xs flex items-center justify-center shrink-0">${p1Keys[idx]}</span>
+          <span class="text-xs sm:text-sm leading-snug">${opt.text}</span>
+        `;
+        btn1.onclick = () => submitBattleAnswer(1, idx);
+        p1Container.appendChild(btn1);
+
+        // Tombol Tim 2
+        const btn2 = document.createElement('button');
+        btn2.type = 'button';
+        btn2.id = `b-p2-opt-${idx}`;
+        btn2.className = 'w-full text-left p-3.5 rounded-2xl border-2 border-sky-200 hover:border-sky-600 bg-white hover:bg-sky-100/60 font-bold text-slate-800 flex items-center gap-3 transition active:scale-95';
+        btn2.innerHTML = `
+          <span class="w-8 h-8 rounded-lg bg-sky-700 text-white font-mono text-xs flex items-center justify-center shrink-0">${p2Keys[idx]}</span>
+          <span class="text-xs sm:text-sm leading-snug">${opt.text}</span>
+        `;
+        btn2.onclick = () => submitBattleAnswer(2, idx);
+        p2Container.appendChild(btn2);
+      });
+    }
+
+    function submitBattleAnswer(playerNum, optIdx) {
+      if (battleState.roundOver) return;
+      if (playerNum === 1 && battleState.p1Locked) return;
+      if (playerNum === 2 && battleState.p2Locked) return;
+
+      const chosen = battleState.currentOptions[optIdx];
+      if (!chosen) return;
+
+      const banner = document.getElementById('battle-round-banner');
+
+      if (chosen.isCorrect) {
+        // Pemenang ronde ini! Tarik tali tambang!
+        battleState.roundOver = true;
+        sfx.tug();
+
+        const step = Math.max(7, Math.round(35 / Math.ceil(battleState.totalRounds / 2)));
+
+        if (playerNum === 1) {
+          battleState.p1Score += 10;
+          battleState.ropePos = Math.max(15, battleState.ropePos - step);
+          document.getElementById(`b-p1-opt-${optIdx}`).classList.add('!bg-emerald-500', '!text-white', '!border-emerald-700');
+          document.getElementById('p1-status-badge').textContent = '🎉 Tercepat & Benar!';
+          document.getElementById('p1-status-badge').className = 'text-xs font-extrabold bg-emerald-600 text-white px-2.5 py-1 rounded-lg';
+          banner.textContent = `🚩 ${battleState.p1Name} menarik tambang! (+10 Poin)`;
+        } else {
+          battleState.p2Score += 10;
+          battleState.ropePos = Math.min(85, battleState.ropePos + step);
+          document.getElementById(`b-p2-opt-${optIdx}`).classList.add('!bg-emerald-500', '!text-white', '!border-emerald-700');
+          document.getElementById('p2-status-badge').textContent = '🎉 Tercepat & Benar!';
+          document.getElementById('p2-status-badge').className = 'text-xs font-extrabold bg-emerald-600 text-white px-2.5 py-1 rounded-lg';
+          banner.textContent = `🏴 ${battleState.p2Name} menarik tambang! (+10 Poin)`;
+        }
+
+        document.getElementById('hud-b-p1-score').textContent = battleState.p1Score;
+        document.getElementById('hud-b-p2-score').textContent = battleState.p2Score;
+        document.getElementById('battle-rope-marker').style.left = `${battleState.ropePos}%`;
+        banner.classList.remove('hidden');
+
+        setTimeout(advanceBattleRound, 1450);
+      } else {
+        // Jawaban salah: pemain tersebut dikunci pada ronde ini agar tidak asal menebak
+        sfx.wrong();
+        if (playerNum === 1) {
+          battleState.p1Locked = true;
+          const btn = document.getElementById(`b-p1-opt-${optIdx}`);
+          btn.classList.add('!bg-rose-600', '!text-white', 'animate-shake');
+          document.getElementById('p1-status-badge').textContent = '❌ Salah! Menunggu...';
+          document.getElementById('p1-status-badge').className = 'text-xs font-extrabold bg-rose-600 text-white px-2.5 py-1 rounded-lg';
+        } else {
+          battleState.p2Locked = true;
+          const btn = document.getElementById(`b-p2-opt-${optIdx}`);
+          btn.classList.add('!bg-rose-600', '!text-white', 'animate-shake');
+          document.getElementById('p2-status-badge').textContent = '❌ Salah! Menunggu...';
+          document.getElementById('p2-status-badge').className = 'text-xs font-extrabold bg-rose-600 text-white px-2.5 py-1 rounded-lg';
+        }
+
+        // Jika kedua tim sama-sama salah, tunjukkan jawaban benar lalu lanjut
+        if (battleState.p1Locked && battleState.p2Locked) {
+          battleState.roundOver = true;
+          const correctIdx = battleState.currentOptions.findIndex(o => o.isCorrect);
+          if (correctIdx >= 0) {
+            document.getElementById(`b-p1-opt-${correctIdx}`).classList.add('!bg-emerald-200', '!border-emerald-600');
+            document.getElementById(`b-p2-opt-${correctIdx}`).classList.add('!bg-emerald-200', '!border-emerald-600');
+          }
+          banner.textContent = `💡 Kedua tim kurang tepat! Jawaban benar ditandai hijau.`;
+          banner.classList.remove('hidden');
+          setTimeout(advanceBattleRound, 1750);
+        }
+      }
+    }
+
+    function advanceBattleRound() {
+      battleState.currentRound++;
+      // Cek kemenangan knockout jika tali mencapai batas ujung (<=15% atau >=85%) atau ronde habis
+      if (battleState.currentRound >= battleState.totalRounds || battleState.ropePos <= 15 || battleState.ropePos >= 85) {
+        finishBattleGame();
+      } else {
+        renderBattleRound();
+      }
+    }
+
+    function finishBattleGame() {
+      const title = document.getElementById('battle-winner-title');
+      const sub = document.getElementById('battle-winner-subtitle');
+
+      document.getElementById('res-b-p1-name').textContent = battleState.p1Name;
+      document.getElementById('res-b-p1-score').textContent = battleState.p1Score;
+      document.getElementById('res-b-p2-name').textContent = battleState.p2Name;
+      document.getElementById('res-b-p2-score').textContent = battleState.p2Score;
+
+      if (battleState.p1Score > battleState.p2Score) {
+        title.textContent = `🏆 ${battleState.p1Name} Juara!`;
+        sub.textContent = `Selamat kepada ${battleState.p1Name}! Tetap jaga sportivitas dan nilai Sipakalebbi ya!`;
+      } else if (battleState.p2Score > battleState.p1Score) {
+        title.textContent = `🏆 ${battleState.p2Name} Juara!`;
+        sub.textContent = `Selamat kepada ${battleState.p2Name}! Tetap jaga sportivitas dan nilai Sipakalebbi ya!`;
+      } else {
+        title.textContent = `🤝 Pertandingan Seri!`;
+        sub.textContent = `Kedua tim sama-sama hebat dalam memahami Norma & Adat Istiadat Bugis!`;
+      }
+
+      navigateTo('battle-result');
+      sfx.win();
+      launchConfetti();
+    }
+
+    // Dukungan Keyboard untuk Mode Battle (A/S/D/F untuk Tim 1 & J/K/L/; untuk Tim 2)
+    document.addEventListener('keydown', (e) => {
+      const battleView = document.getElementById('view-battle-game');
+      if (battleView.classList.contains('hidden')) return;
+
+      const key = e.key.toLowerCase();
+      const p1Map = { 'a': 0, 's': 1, 'd': 2, 'f': 3 };
+      const p2Map = { 'j': 0, 'k': 1, 'l': 2, ';': 3 };
+
+      if (key in p1Map) {
+        submitBattleAnswer(1, p1Map[key]);
+      } else if (key in p2Map) {
+        submitBattleAnswer(2, p2Map[key]);
+      }
+    });
+  </script>
+</body>
+</html>
